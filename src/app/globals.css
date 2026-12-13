@@ -639,3 +639,94 @@ section { position: relative; }
 .sticky .btn { transition: transform 0.5s var(--ease-out), background 0.4s, color 0.4s; }
 .hero-media picture { position: absolute; inset: 0; display: block; }
 .hero { background: var(--graphite); }
+
+/* ---------- whatsapp icon ---------- */
+.wa-icon { flex: none; color: #25d366; }
+.btn .wa-icon { margin-left: -2px; }
+
+/* ---------- reviews wall ---------- */
+.reviews { overflow: hidden; }
+.rev-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: clamp(36px, 5vw, 64px); }
+.score { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 28px); }
+.score .stars { margin: 0 0 6px; }
+.marquees { display: grid; gap: 18px; }
+.marquee { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.track-m { display: flex; gap: 18px; width: max-content; animation: marq 70s linear infinite; }
+.marquee.rev .track-m { animation-direction: reverse; animation-duration: 80s; }
+.marquee:hover .track-m { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(calc(-50% - 9px)); } }
+.rcard {
+  margin: 0; width: clamp(280px, 30vw, 400px); height: 100%;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.rcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(21,22,23,0.08); }
+.rcard .stars { font-size: 14px; }
+.rcard blockquote { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); flex: 1; }
+.rcard figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.rname { font-weight: 600; text-transform: capitalize; }
+.track-m > div { display: flex; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask: none; mask: none; overflow-x: auto; }
+  .track-m { animation: none; }
+}
+
+/* ---------- gallery ---------- */
+.g-head { padding-top: clamp(120px, 14vw, 180px); padding-bottom: clamp(60px, 8vw, 120px); }
+.g-head-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: end; margin: 14px 0 clamp(32px, 4vw, 52px); }
+.g-head h1 { font-size: clamp(64px, 12vw, 200px); margin: 0; }
+.g-head-row p { font-size: 19px; max-width: 40ch; margin: 0 0 0 auto; color: var(--ink); }
+.g-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; position: sticky; top: 72px; z-index: 5; padding: 8px 0; }
+.g-filters button {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--line); background: var(--paper); border-radius: 999px;
+  padding: 10px 16px; font-size: 14px; font-weight: 500;
+  transition: background 0.35s, color 0.35s, border-color 0.35s;
+}
+.g-filters button .mono { font-size: 11px; opacity: 0.55; }
+.g-filters button[aria-selected="true"] { background: var(--graphite); color: var(--cream); border-color: var(--graphite); }
+.g-grid { columns: 3 320px; column-gap: 14px; }
+.g-item {
+  display: block; width: 100%; padding: 0; border: 0; background: var(--bone);
+  margin: 0 0 14px; break-inside: avoid; position: relative; border-radius: 6px; overflow: hidden;
+  cursor: zoom-in; opacity: 0; animation: gIn 0.9s var(--ease-out) forwards;
+}
+@keyframes gIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.g-item img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
+.g-item:hover img { transform: scale(1.04); }
+.g-cap {
+  position: absolute; left: 12px; bottom: 12px; color: var(--cream);
+  background: rgba(21,22,23,0.55); backdrop-filter: blur(8px); padding: 6px 10px; border-radius: 999px;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.4s, transform 0.5s var(--ease-out);
+}
+.g-item:hover .g-cap, .g-item:focus-visible .g-cap { opacity: 1; transform: none; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; background: rgba(15,15,16,0.94);
+  display: grid; grid-template-rows: 1fr auto; padding: 24px; animation: lbIn 0.4s var(--ease-out);
+}
+@keyframes lbIn { from { opacity: 0; } }
+.lightbox img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 4px; animation: lbImg 0.6s var(--ease-out); min-height: 0; }
+@keyframes lbImg { from { opacity: 0; transform: scale(0.97); } }
+.lb-bar { display: flex; justify-content: space-between; align-items: center; color: var(--cream); padding-top: 16px; }
+.lb-ctrl { display: flex; gap: 8px; }
+.lb-ctrl button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(243,239,231,0.35); background: transparent; color: var(--cream); transition: background 0.3s, color 0.3s; }
+.lb-ctrl button:hover { background: var(--cream); color: var(--graphite); }
+.blends { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding-bottom: clamp(90px, 11vw, 160px); border-top: 1px solid var(--line); padding-top: clamp(60px, 8vw, 110px); }
+.blends h2 { font-size: clamp(36px, 4.4vw, 72px); margin: 12px 0 18px; }
+.blends p { font-size: 18px; max-width: 40ch; margin: 0 0 28px; color: var(--ink); }
+.blends-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.blends-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 12px 30px rgba(21,22,23,0.12); transition: transform 0.7s var(--ease-out); }
+.blends-grid img:hover { transform: scale(1.05) rotate(-4deg); }
+.see-more { margin-top: 36px; display: flex; justify-content: center; }
+@media (max-width: 900px) {
+  .g-head-row, .blends { grid-template-columns: 1fr; }
+  .g-head-row p { margin: 0; }
+  .g-grid { columns: 2 150px; column-gap: 8px; }
+  .g-item { margin-bottom: 8px; }
+  .g-filters { top: 64px; overflow-x: auto; flex-wrap: nowrap; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); scrollbar-width: none; }
+  .g-filters button { flex: none; }
+  .g-cap { opacity: 1; transform: none; font-size: 10px; left: 8px; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-item { opacity: 1; } }
+.g-filters { background: linear-gradient(var(--cream) 75%, rgba(243,239,231,0)); padding-bottom: 14px; }

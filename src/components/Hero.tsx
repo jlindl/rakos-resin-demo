@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,7 +103,7 @@ export default function Hero() {
               </p>
               <div className="hero-ctas" data-hero-fade style={{ opacity: 0 }}>
                 <a className="btn btn--light" href={waLink()} target="_blank" rel="noopener">
-                  <span className="dot" /> WhatsApp Philip <span className="arrow">→</span>
+                  <WaIcon /> WhatsApp Philip <span className="arrow">→</span>
                 </a>
                 <a className="btn btn--ghost" href="#systems" style={{ color: "var(--cream)" }}>
                   Explore the floors

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,7 +97,7 @@ export default function Easy() {
               <h3 className="display">Start with a message</h3>
               <p style={{ color: "rgba(243,239,231,0.8)", marginBottom: 22 }}>Send a photo of your space and we&apos;ll tell you what&apos;s possible.</p>
               <a className="btn btn--light" href={waLink("Hi Philip, here are some photos of my space. What would you recommend?")} target="_blank" rel="noopener">
-                <span className="dot" /> WhatsApp Philip <span className="arrow">→</span>
+                <WaIcon /> WhatsApp Philip <span className="arrow">→</span>
               </a>
             </div>
           </div>

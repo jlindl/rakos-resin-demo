@@ -1,4 +1,5 @@
 import Motion from "@/components/Motion";
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Manifesto from "@/components/Manifesto";
 import LayerStack from "@/components/LayerStack";
@@ -8,6 +9,7 @@ import Easy from "@/components/Easy";
 import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
 import { waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 const FAQ = [
   {
@@ -40,21 +42,7 @@ export default function Home() {
   return (
     <>
       <Motion />
-      <header className="nav on-dark">
-        <a href="#top" className="brand" aria-label="Rakos Resin home">
-          <span className="rr" aria-hidden />
-          <span className="brand-name">Rakos Resin</span>
-        </a>
-        <nav className="nav-links" aria-label="Main">
-          <a className="link-u" href="#systems">Floors</a>
-          <a className="link-u" href="#process">Process</a>
-          <a className="link-u" href="#materials">Materials</a>
-          <a className="link-u" href="#reviews">Reviews</a>
-        </nav>
-        <a className="btn" href={waLink()} target="_blank" rel="noopener">
-          <span className="dot" /> <span>WhatsApp<span className="label-long"> Philip</span></span>
-        </a>
-      </header>
+      <Nav />
 
       <main>
         <Hero />
@@ -108,7 +96,7 @@ export default function Home() {
 
       <div className="sticky">
         <a className="btn" href={waLink()} target="_blank" rel="noopener">
-          <span className="dot" /> WhatsApp Philip <span className="arrow">→</span>
+          <WaIcon /> WhatsApp Philip <span className="arrow">→</span>
         </a>
       </div>
     </>

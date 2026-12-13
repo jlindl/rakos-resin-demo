@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +81,7 @@ export default function Systems() {
               <span className="mono muted" style={{ marginLeft: 8 }}>+ samples on site</span>
             </div>
             <a className="btn" href={waLink("Hi Philip, I'd love a PU Comfort floor. Can we talk about my space?")} target="_blank" rel="noopener">
-              <span className="dot" /> Ask about PU Comfort <span className="arrow">→</span>
+              <WaIcon /> Ask about PU Comfort <span className="arrow">→</span>
             </a>
           </div>
           <div className="pu-thumbs">
@@ -112,6 +113,9 @@ export default function Systems() {
           </p>
           <div className="chips"><span>Extremely durable</span><span>Textured finish</span><span>Easy to clean</span></div>
         </article>
+      </div>
+      <div className="see-more">
+        <a className="btn btn--ghost" href="/gallery">See more of our work <span className="arrow">→</span></a>
       </div>
     </section>
   );

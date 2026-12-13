@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -210,7 +211,7 @@ export default function LayerStack() {
             ))}
           </div>
           <a className="btn stack-cta" href={waLink("Hi Philip, can you tell me which resin system would suit my space?")} target="_blank" rel="noopener">
-            <span className="dot" /> Ask which system suits you <span className="arrow">→</span>
+            <WaIcon /> Ask which system suits you <span className="arrow">→</span>
           </a>
         </div>
 

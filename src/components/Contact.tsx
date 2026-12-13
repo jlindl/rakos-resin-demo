@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, SOCIALS, waLink } from "@/lib/site";
+import WaIcon from "@/components/WaIcon";
 
 const SPACES = ["Home", "Garage or workshop", "Commercial", "Industrial"];
 
@@ -25,7 +26,7 @@ export default function Contact() {
       </div>
       <div className="final-inner">
         <div>
-          <span className="mono" style={{ color: "rgba(243,239,231,0.55)" }}>08 · Start here</span>
+          <span className="mono" style={{ color: "rgba(243,239,231,0.55)" }}>Start here</span>
           <h2 className="display" style={{ marginTop: 18 }} data-reveal>Tell us about your floor.</h2>
           <p className="lede" data-reveal data-delay="0.08">
             A couple of details and a photo is all we need to point you to the right system. Messages go straight to Philip on WhatsApp.
@@ -67,7 +68,7 @@ export default function Contact() {
             <input id="f-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Colour ideas, timings, the look you love" />
           </div>
           <a className="btn btn--light" href={waLink(message)} target="_blank" rel="noopener" id="wa-send">
-            <span className="dot" /> Send on WhatsApp <span className="arrow">→</span>
+            <WaIcon /> Send on WhatsApp <span className="arrow">→</span>
           </a>
           <small>Opens WhatsApp with your message ready to send. Add photos there.</small>
         </form>

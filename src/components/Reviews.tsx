@@ -1,71 +1,61 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
 import { REVIEWS } from "@/lib/site";
 
-export default function Reviews() {
-  const [i, setI] = useState(0);
-  const wrap = useRef<HTMLDivElement>(null);
-  const paused = useRef(false);
-
-  const go = useCallback((n: number) => setI((n + REVIEWS.length) % REVIEWS.length), []);
-
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const quotes = el.querySelectorAll<HTMLElement>(".quote");
-    quotes.forEach((q, k) => {
-      if (k === i) {
-        gsap.fromTo(q, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: "expo.out" });
-      } else {
-        gsap.to(q, { opacity: 0, y: -12, duration: 0.4, ease: "power2.in" });
-      }
-    });
-  }, [i]);
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (!paused.current) setI((n) => (n + 1) % REVIEWS.length);
-    }, 7000);
-    return () => clearInterval(t);
-  }, []);
-
+function Card({ r }: { r: (typeof REVIEWS)[number] }) {
   return (
-    <section className="reviews wrap" id="reviews">
-      <div className="sec-head">
-        <span className="mono sec-num">06</span>
-        <span className="mono">What customers say</span>
-        <span className="rule" />
+    <figure className="rcard">
+      <span className="stars" aria-label="5 stars">★★★★★</span>
+      <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
+      <figcaption>
+        <span className="rname">{r.name}</span>
+        <span className="mono muted">Google review</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function Reviews() {
+  const half = Math.ceil(REVIEWS.length / 2);
+  const rows = [REVIEWS.slice(0, half), REVIEWS.slice(half)];
+  return (
+    <section className="reviews" id="reviews">
+      <div className="wrap">
+        <div className="sec-head">
+          <span className="mono sec-num">06</span>
+          <span className="mono">What customers say</span>
+          <span className="rule" />
+        </div>
+        <div className="rev-top">
+          <div className="score" data-reveal>
+            <div className="big">5.0</div>
+            <div>
+              <span className="stars" aria-hidden>★★★★★</span>
+              <p style={{ margin: 0 }}>
+                Every one of his <strong>21 Google reviews</strong> is five stars.
+              </p>
+            </div>
+          </div>
+          <a
+            className="link-u"
+            href="https://www.google.com/maps/place/Rakos+Resin+Limited/@53.3637586,-6.4883033,17z/data=!4m8!3m7!1s0xa0aa3d1cb66ddacf:0xda898448e745b785!8m2!3d53.3637586!4d-6.4883033!9m1!1b1"
+            target="_blank"
+            rel="noopener"
+          >
+            Read them all on Google →
+          </a>
+        </div>
       </div>
-      <div className="rev-grid">
-        <div className="score" data-reveal>
-          <div className="big">5.0</div>
-          <span className="stars" aria-hidden>★★★★★</span>
-          <p style={{ margin: 0 }}>
-            Rated 5.0 from <strong>21 Google reviews</strong>.
-          </p>
-        </div>
-        <div
-          onMouseEnter={() => (paused.current = true)}
-          onMouseLeave={() => (paused.current = false)}
-        >
-          <div className="quote-wrap" ref={wrap}>
-            {REVIEWS.map((r, k) => (
-              <figure className={`quote${k === i ? " on" : ""}`} key={r.name} aria-hidden={k !== i} style={{ margin: 0, opacity: k === 0 ? 1 : 0 }}>
-                <blockquote>&ldquo;{r.text}&rdquo;</blockquote>
-                <cite className="mono">{r.name} · Google review</cite>
-              </figure>
-            ))}
+      <div className="marquees">
+        {rows.map((row, i) => (
+          <div className={`marquee${i === 1 ? " rev" : ""}`} key={i}>
+            <div className="track-m">
+              {[...row, ...row].map((r, k) => (
+                <div aria-hidden={k >= row.length} key={k}>
+                  <Card r={r} />
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="rev-ctrl">
-            <button aria-label="Previous review" onClick={() => go(i - 1)}>←</button>
-            <button aria-label="Next review" onClick={() => go(i + 1)}>→</button>
-            <span className="mono muted rev-count">
-              {String(i + 1).padStart(2, "0")} / {String(REVIEWS.length).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );
