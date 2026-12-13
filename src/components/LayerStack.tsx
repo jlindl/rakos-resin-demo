@@ -65,6 +65,7 @@ function Faces({ tag }: { tag?: string }) {
 
 export default function LayerStack() {
   const root = useRef<HTMLElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const el = root.current;
@@ -106,78 +107,80 @@ export default function LayerStack() {
       gsap.set(tags, { opacity: 0 });
       gsap.set(tags[0], { opacity: 1 });
 
-      const mm = gsap.matchMedia();
-      mm.add(
-        { desk: "(min-width: 901px)", mob: "(max-width: 900px)" },
-        (c) => {
-          const isMob = (c.conditions as { mob: boolean }).mob;
-          const tl = gsap.timeline({
-            defaults: { ease: "power3.inOut" },
-            scrollTrigger: {
-              trigger: el,
-              start: "top top",
-              end: () => `+=${window.innerHeight * (isMob ? 4.2 : 5.2)}`,
-              pin: q(".stack-pin")[0],
-              scrub: 0.8,
-              anticipatePin: 1,
-            },
-          });
+      const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.4, defaults: { ease: "power3.inOut" } });
+      tlRef.current = tl;
 
-          const swap = (i: number, at: number) => {
-            tl.to(steps[i - 1], { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, at)
-              .fromTo(steps[i], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + 0.25);
-          };
+      const swap = (i: number, at: number) => {
+        tl.to(steps[i - 1], { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, at)
+          .fromTo(steps[i], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, at + 0.25);
+      };
+      tl.addLabel("s0", 0).to(bars[0], { scaleX: 1, duration: 0.8, ease: "none" }, 0);
 
-          tl.to(bars[0], { scaleX: 1, duration: 0.8, ease: "none" }, 0);
+      // 1 grind
+      tl.addLabel("s1", 0.8);
+      swap(1, 0.8);
+      tl.to(q(".dust"), { opacity: 0.9, duration: 0.35, ease: "power2.out" }, 0.9)
+        .to(q(".grind-marks"), { opacity: 1, duration: 0.6 }, 1.0)
+        .to(q(".dust"), { opacity: 0, duration: 0.5 }, 1.35)
+        .to(bars[1], { scaleX: 1, duration: 0.8, ease: "none" }, 0.9);
 
-          // 1 grind
-          swap(1, 0.8);
-          tl.to(q(".dust"), { opacity: 0.9, duration: 0.35, ease: "power2.out" }, 0.9)
-            .to(q(".grind-marks"), { opacity: 1, duration: 0.6 }, 1.0)
-            .to(q(".dust"), { opacity: 0, duration: 0.5 }, 1.35)
-            .to(bars[1], { scaleX: 1, duration: 0.8, ease: "none" }, 0.9);
+      // 2 repair
+      tl.addLabel("s2", 1.8);
+      swap(2, 1.8);
+      tl.set(q(".repairs"), { opacity: 1 }, 1.95)
+        .fromTo(q(".repairs span"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.08, duration: 0.4, ease: "back.out(2)" }, 2.0)
+        .to(bars[2], { scaleX: 1, duration: 0.8, ease: "none" }, 1.9);
 
-          // 2 repair
-          swap(2, 1.8);
-          tl.fromTo(q(".repairs span"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, stagger: 0.08, duration: 0.4, ease: "back.out(2)" }, 2.0)
-            .set(q(".repairs"), { opacity: 1 }, 1.95)
-            .to(bars[2], { scaleX: 1, duration: 0.8, ease: "none" }, 1.9);
+      // 3 primer
+      tl.addLabel("s3", 2.8);
+      swap(3, 2.8);
+      tl.to(faces(primer), { opacity: 1, duration: 0.3 }, 2.9)
+        .to(primer, { z: base.primer + gap.primer, duration: 0.7, ease: "power3.out" }, 2.9)
+        .to(tags[1], { opacity: 1, duration: 0.3 }, 3.3)
+        .to(bars[3], { scaleX: 1, duration: 0.8, ease: "none" }, 2.9);
 
-          // 3 primer
-          swap(3, 2.8);
-          tl.to(faces(primer), { opacity: 1, duration: 0.3 }, 2.9)
-            .to(primer, { z: base.primer + gap.primer, duration: 0.7, ease: "power3.out" }, 2.9)
-            .to(tags[0], { opacity: 1, duration: 0.2 }, 2.9)
-            .to(tags[1], { opacity: 1, duration: 0.3 }, 3.3)
-            .to(bars[3], { scaleX: 1, duration: 0.8, ease: "none" }, 2.9);
+      // 4 body coat pours
+      tl.addLabel("s4", 3.8);
+      swap(4, 3.8);
+      tl.to(faces(body), { opacity: 1, duration: 0.25 }, 3.9)
+        .to(body, { z: base.body + gap.body, duration: 0.7, ease: "power3.out" }, 3.9)
+        .to(q(".l-body .top"), { clipPath: "circle(120% at 38% 52%)", duration: 0.6, ease: "power2.out" }, 4.0)
+        .fromTo(q(".l-body .top"), { "--gx": "-120%" }, { "--gx": "220%", duration: 0.8, ease: "power1.inOut" }, 4.3)
+        .to(tags[2], { opacity: 1, duration: 0.3 }, 4.35)
+        .to(bars[4], { scaleX: 1, duration: 0.8, ease: "none" }, 3.9);
 
-          // 4 body coat pours
-          swap(4, 3.8);
-          tl.to(faces(body), { opacity: 1, duration: 0.25 }, 3.9)
-            .to(body, { z: base.body + gap.body, duration: 0.7, ease: "power3.out" }, 3.9)
-            .to(q(".l-body .top"), { clipPath: "circle(120% at 38% 52%)", duration: 0.6, ease: "power2.out" }, 4.0)
-            .fromTo(q(".l-body .top"), { "--gx": "-120%" }, { "--gx": "220%", duration: 0.8, ease: "power1.inOut" }, 4.3)
-            .to(tags[2], { opacity: 1, duration: 0.3 }, 4.35)
-            .to(bars[4], { scaleX: 1, duration: 0.8, ease: "none" }, 3.9);
+      // 5 seal
+      tl.addLabel("s5", 4.8);
+      swap(5, 4.8);
+      tl.to(faces(seal), { opacity: 1, duration: 0.25 }, 4.9)
+        .to(seal, { z: base.seal + gap.seal, duration: 0.6, ease: "power3.out" }, 4.9)
+        .to(tags[3], { opacity: 1, duration: 0.3 }, 5.2)
+        .to(bars[5], { scaleX: 1, duration: 0.7, ease: "none" }, 4.9);
 
-          // 5 seal
-          swap(5, 4.8);
-          tl.to(faces(seal), { opacity: 1, duration: 0.25 }, 4.9)
-            .to(seal, { z: base.seal + gap.seal, duration: 0.6, ease: "power3.out" }, 4.9)
-            .to(tags[3], { opacity: 1, duration: 0.3 }, 5.2)
-            .to(bars[5], { scaleX: 1, duration: 0.7, ease: "none" }, 4.9);
+      // collapse into one floor
+      tl.to(tags, { opacity: 0, duration: 0.25 }, 5.55)
+        .to(primer, { z: base.primer, duration: 0.6 }, 5.6)
+        .to(body, { z: base.body, duration: 0.6 }, 5.6)
+        .to(seal, { z: base.seal, duration: 0.6 }, 5.6)
+        .fromTo(q(".l-seal .top"), { "--gx": "-120%" }, { "--gx": "220%", duration: 0.7, ease: "power1.inOut" }, 6.0)
+        .to(q(".final-tag"), { opacity: 1, duration: 0.3 }, 6.1)
+        // hold the finished floor, then ease back to bare concrete before the loop restarts
+        .to([faces(primer), faces(body), faces(seal), q(".grind-marks"), q(".repairs"), q(".final-tag")], { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 8.6)
+        .to(steps[5], { opacity: 0, duration: 0.4 }, 8.7)
+        .to(steps[0], { opacity: 1, y: 0, duration: 0.4 }, 9.0)
+        .to(bars, { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, 8.7);
 
-          // collapse into one floor
-          tl.to(tags, { opacity: 0, duration: 0.25 }, 5.55)
-            .to(primer, { z: base.primer, duration: 0.6 }, 5.6)
-            .to(body, { z: base.body, duration: 0.6 }, 5.6)
-            .to(seal, { z: base.seal, duration: 0.6 }, 5.6)
-            .fromTo(q(".l-seal .top"), { "--gx": "-120%" }, { "--gx": "220%", duration: 0.7, ease: "power1.inOut" }, 6.0)
-            .to(q(".final-tag"), { opacity: 1, duration: 0.3 }, 6.1)
-            .to(q(".stack-cta"), { opacity: 1, duration: 0.3 }, 6.0)
-            .to({}, { duration: 0.4 });
-        }
-      );
+      // real time: a little slower than the timeline units, and only while it's on screen
+      tl.timeScale(0.85);
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 65%",
+        end: "bottom 20%",
+        onEnter: () => tl.play(),
+        onEnterBack: () => tl.play(),
+        onLeave: () => tl.pause(),
+        onLeaveBack: () => tl.pause(),
+      });
     }, el);
 
     return () => ctx.revert();
@@ -203,11 +206,18 @@ export default function LayerStack() {
               </div>
             ))}
           </div>
-          <div className="progress" aria-hidden>
-            {STEPS.map((_, i) => (
-              <i key={i}>
-                <b />
-              </i>
+          <div className="progress" role="group" aria-label="Jump to a layer">
+            {STEPS.map((st, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Show step ${i + 1}: ${st.t}`}
+                onClick={() => tlRef.current?.play(`s${i}`)}
+              >
+                <i>
+                  <b />
+                </i>
+              </button>
             ))}
           </div>
           <a className="btn stack-cta" href={waLink("Hi Philip, can you tell me which resin system would suit my space?")} target="_blank" rel="noopener">

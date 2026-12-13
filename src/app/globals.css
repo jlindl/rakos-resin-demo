@@ -372,7 +372,7 @@ section { position: relative; }
   opacity: 0;
 }
 .tag::before { content: ""; width: 46px; height: 1px; background: var(--graphite); }
-.stack-cta { margin-top: 28px; opacity: 0; }
+.stack-cta { margin-top: 28px; }
 @media (max-width: 900px) {
   .stack-pin {
     grid-template-columns: 1fr;
@@ -730,3 +730,9 @@ section { position: relative; }
 }
 @media (prefers-reduced-motion: reduce) { .g-item { opacity: 1; } }
 .g-filters { background: linear-gradient(var(--cream) 75%, rgba(243,239,231,0)); padding-bottom: 14px; }
+.progress button { background: none; border: 0; padding: 12px 0; cursor: pointer; }
+.progress button:hover i { background: rgba(21,22,23,0.3); }
+.stack-pin { min-height: 100svh; height: auto; }
+
+.wordmark { display: block; width: 100%; height: auto; margin-top: 40px; overflow: visible; font-size: initial; line-height: 1; white-space: normal; }
+.wordmark text { font-family: var(--font-display), sans-serif; font-variation-settings: "wdth" 125; font-weight: 600; font-size: 128px; fill: rgba(243,239,231,0.08); letter-spacing: -0.03em; }

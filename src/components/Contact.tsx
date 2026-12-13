@@ -82,7 +82,9 @@ export default function Contact() {
           ))}
         </nav>
       </footer>
-      <div className="wordmark" aria-hidden>RAKOS RESIN</div>
+      <svg className="wordmark" viewBox="0 0 1000 118" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <text x="0" y="98" textLength="1000" lengthAdjust="spacingAndGlyphs">RAKOS RESIN</text>
+      </svg>
     </section>
   );
 }
