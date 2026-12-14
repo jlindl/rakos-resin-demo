@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import FeedbackGate from "@/components/FeedbackGate";
 
 const display = Archivo({
   subsets: ["latin"],
@@ -38,7 +39,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta name="robots" content="noindex, nofollow" />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <FeedbackGate />
+      </body>
     </html>
   );
 }
